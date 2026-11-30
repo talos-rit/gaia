@@ -6,7 +6,7 @@ const cfg = testConfig();
 const images = { operator: "talos/operator:1", camera: "talos/camera:1", mediamtx: "talos/mediamtx:1", vision: "talos/vision:1" };
 
 test("compose YAML parses back to exactly the compose object", () => {
-  for (const pi of [testPi(), testPi({ encoder: "software", controller: "esp-one-axis" })]) {
+  for (const pi of [testPi(), testPi({ encoder: "software", controller: "talos" })]) {
     expect(Bun.YAML.parse(composeYaml(cfg, pi, images))).toEqual(JSON.parse(JSON.stringify(composeFile(cfg, pi, images))));
   }
 });

@@ -82,6 +82,17 @@ describe("loadConfig", () => {
     expect(problems).toContain("pis.Bad_Id.host is required");
   });
 
+  test("an unknown controller type is a problem", () => {
+    writeConfig(undefined, "pis:\n  bingo:\n    arm: { controller: scorbot }\n");
+    expect(loadConfig().problems).toContain("pis.bingo.arm.controller must be native or talos");
+  });
+
+  test("a legacy esp-one-axis controller in gaia.local.yaml becomes talos", () => {
+    writeConfig(undefined, "pis:\n  bingo:\n    arm: { controller: esp-one-axis }\n");
+    expect(loadConfig().pis.find((p) => p.id === "bingo")!.arm.controller).toBe("talos");
+    expect(localYaml()).toEqual({ pis: { bingo: { arm: { controller: "talos" } } } });
+  });
+
   test("pis as a list is a problem", () => {
     writeConfig("pis:\n  - { host: a }\n");
     expect(loadConfig().problems.some((p) => p.startsWith("pis must be a map"))).toBe(true);

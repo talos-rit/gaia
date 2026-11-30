@@ -20,7 +20,7 @@ pis:
   bluey:
     name: Bluey
     host: bluey.local
-    arm: { controller: esp-one-axis, telemetry: false }
+    arm: { controller: talos, telemetry: false }
 `;
 
 /** Write the shared config and (optionally) gaia.local.yaml into the test config dir. */

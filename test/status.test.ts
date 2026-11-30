@@ -78,6 +78,13 @@ describe("operator", () => {
     const blind = testPi({ telemetry: false });
     expect(health((d) => (d.vision.status!.telemetry = { received: false, age_s: null }), "operator", blind).level).toBe("ok");
   });
+
+  test("missing telemetry: the hint depends on the controller type", () => {
+    const hint = (controller: string) =>
+      health((d) => (d.vision.status!.telemetry = { received: false, age_s: null }), "operator", testPi({ controller })).details.at(-1);
+    expect(hint("talos")).toBe("Try Troubleshoot > Reset ESP.");
+    expect(hint("native")).toBe("Is the controller powered?");
+  });
 });
 
 describe("camera", () => {
