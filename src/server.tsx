@@ -70,7 +70,7 @@ app.use("*", async (c, next) => {
 
 mountMcp(app, cfgNow);
 
-const STATIC: Record<string, string> = { "app.css": "text/css", "app.js": "text/javascript" };
+const STATIC: Record<string, string> = { "app.css": "text/css", "app.js": "text/javascript", "favicon.svg": "image/svg+xml" };
 app.get("/static/:file", (c) => {
   const f = c.req.param("file");
   if (!STATIC[f]) return c.text("not found", 404);
