@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - name: Typecheck
+        run: bun run check
+      - name: Check probe.py syntax
+        run: python3 -c "import ast, sys; ast.parse(open(sys.argv[1]).read())" src/core/probe.py
+      - name: Test
+        run: bun test

@@ -1,0 +1,3 @@
+[test]
+# Points GAIA_CONFIG_DIR at a temp dir, so tests never touch the real gaia.local.yaml.
+preload = ["./test/setup.ts"]
