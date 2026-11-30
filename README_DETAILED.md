@@ -152,10 +152,17 @@ stack/                Dockerfiles, pinned Pi-Vision deps, mediamtx.yml
 src/core/             no UI code: config, ssh, actions, jobs, status probe, build/deploy, compose generation
 src/ui/, src/server.tsx   Hono + JSX + htmx; public/ has the small client script and CSS
 src/mcp.ts            MCP server for agents (mounted at /mcp; uses the same src/core/ops.ts as the UI)
+test/                 bun test suite (runs against a temp config dir, never your gaia.local.yaml)
 .cache/               git mirrors, build contexts, image archives, files last uploaded to each Pi, commander/ (log, pid)
 ```
 
 `src/core` has no web dependencies, so a future Electron or installer front-end can reuse it as is.
+
+## Tests and CI
+
+`bun run check` typechecks; `bun test` runs the suite. No Pi needed: the tests cover config merging and saving, the health rules (from hand-written probe data), compose and udev generation, tar, local pipelines, the status probe run on your own machine, and a boot of the real server and MCP endpoint against a Pi that doesn't exist.
+
+GitHub Actions runs both on every PR (`.github/workflows/ci.yml`). When `stack/` changes, `stack.yml` also builds the Pi-Vision image (its pinned dependencies, on arm64) and the MediaMTX image at the configured version, and checks that MediaMTX accepts `stack/mediamtx.yml`. Nothing in CI touches a real Pi: deploys and hardware still need testing by hand.
 
 ## Limitations / next steps
 

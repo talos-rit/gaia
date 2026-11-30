@@ -1,0 +1,46 @@
+# Builds the Pi-side images that live in this repo, on arm64 like the Pis. Catches a pinned
+# vision dependency losing its aarch64 wheel, or a MediaMTX upgrade rejecting stack/mediamtx.yml,
+# before a deploy does.
+name: Stack images
+
+on:
+  push:
+    branches: [main]
+    paths: [stack/**, gaia.config.yaml, .github/workflows/stack.yml]
+  pull_request:
+    paths: [stack/**, gaia.config.yaml, .github/workflows/stack.yml]
+
+jobs:
+  vision:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build vision image (dependencies only; placeholder app and model)
+        run: |
+          app=$(mktemp -d)
+          echo 'print("placeholder")' > "$app/main.py"
+          touch "$app/model.onnx"
+          docker build -f stack/vision.Dockerfile --build-context gaia=stack -t vision-ci "$app"
+      - name: Import the dependencies
+        run: docker run --rm vision-ci python -c "import numpy, onnxruntime, cv2, fastapi, uvicorn; print(onnxruntime.get_available_providers())"
+
+  mediamtx:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - name: Build MediaMTX at the configured version
+        run: |
+          version=$(bun -e 'import { loadConfig } from "./src/core/config.ts"; console.log(loadConfig().components.mediamtx.version)')
+          echo "MediaMTX $version"
+          docker build -f stack/mediamtx.Dockerfile --build-context gaia=stack --build-arg MEDIAMTX_VERSION="$version" -t mediamtx-ci stack
+      - name: Start it and query its API (what Gaia's probe does)
+        run: |
+          docker run -d --name mediamtx --network host mediamtx-ci
+          for i in $(seq 30); do
+            if curl -fsS http://127.0.0.1:9997/v3/paths/list; then exit 0; fi
+            sleep 1
+          done
+          docker logs mediamtx
+          exit 1

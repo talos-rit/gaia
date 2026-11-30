@@ -2,8 +2,10 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 export const ROOT = resolve(import.meta.dir, "../..");
-export const CONFIG_FILE = resolve(ROOT, "gaia.config.yaml");
-export const LOCAL_CONFIG_FILE = resolve(ROOT, "gaia.local.yaml");
+// GAIA_CONFIG_DIR points Gaia at another pair of config files (the tests use a temp directory).
+const CONFIG_DIR = process.env.GAIA_CONFIG_DIR ? resolve(process.env.GAIA_CONFIG_DIR) : ROOT;
+export const CONFIG_FILE = resolve(CONFIG_DIR, "gaia.config.yaml");
+export const LOCAL_CONFIG_FILE = resolve(CONFIG_DIR, "gaia.local.yaml");
 
 export type ComponentId = "operator" | "camera" | "mediamtx" | "vision";
 export const COMPONENTS: ComponentId[] = ["operator", "camera", "mediamtx", "vision"];
