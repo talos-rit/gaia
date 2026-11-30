@@ -379,4 +379,4 @@ For `agy`, you can also do project-specific configuration by putting that JSON i
 I think Gemini CLI is getting deprecated but the command is very similar to Claude if you're still using it somehow: `gemini mcp add --scope user --transport http gaia http://localhost:4747/mcp`
 
 
-[^1]: at time of writing, for instance, the default config pulls Operator from `feat/dual-arm-containers` since that's the most up-to-date branch
+[^1]: at time of writing, for instance, the default config pulls Pi-Vision from `feat/dual-arm-integration` since that's the most up-to-date branch

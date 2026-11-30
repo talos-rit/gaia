@@ -51,7 +51,7 @@ Changes made in the UI go to **`gaia.local.yaml`**, which is git-ignored and app
 
 Builds are cached by their inputs: commit or content hash, Dockerfile, and build args. Deploying the same thing twice rebuilds nothing. Transfers skip any image the Pi already has. For a new image they send **only the layers the Pi is missing**, so a one-line Pi-Vision change ships a few KB instead of ~580 MB. Each Pi records what was deployed in `~/talos-stack/gaia-manifest.json` (source, revision, dirty flag, who deployed it and when), and the card shows it. A card warns when a running container doesn't match the deployed image.
 
-> **Sources by default:** Operator from `operator@feat/dual-arm-containers`, Pi-Vision from `pi-vision@feat/dual-arm-integration` (until it's merged to `master`), Cam Streamer from `cam_streamer@main`, which runs its `scripts/stream_camera.sh` with env vars generated per Pi, and MediaMTX from the official `bluenviron/mediamtx` image plus `stack/mediamtx.yml`.
+> **Sources by default:** Operator from `operator@main`, Pi-Vision from `pi-vision@feat/dual-arm-integration` (until it's merged to `master`), Cam Streamer from `cam_streamer@feat/output-fps` (until it's merged to `main`), which runs its `scripts/stream_camera.sh` with env vars generated per Pi, and MediaMTX from the official `bluenviron/mediamtx` image plus `stack/mediamtx.yml`.
 >
 > Publishing at 10 fps from a 30 fps MJPEG capture needs `OUTPUT_FPS`, added on cam_streamer's `feat/output-fps` branch. An older script ignores it and publishes at 30 fps.
 

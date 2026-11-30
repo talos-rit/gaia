@@ -26,7 +26,7 @@ commander:
 #   { mode: builtin }                                          image defined entirely by Gaia (stack/*.Dockerfile)
 components:
   operator:
-    source: { mode: git, repo: https://github.com/talos-rit/operator.git, ref: feat/dual-arm-containers }
+    source: { mode: git, repo: https://github.com/talos-rit/operator.git, ref: main }
     runTests: true # run the CppUTest suite during the image build; a failing test means no image
 
   vision:
